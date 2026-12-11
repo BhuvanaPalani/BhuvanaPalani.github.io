@@ -3,205 +3,565 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Experience | Bhuvana Portfolio</title>
+  <title>Experience | Bhuvana Palaniappan</title>
   <style>
-    /* ===== Page background & base ===== */
-    body {
-      font-family: system-ui, Arial, sans-serif;
+    .experience-page {
       margin: 0;
+      background: #FAF9F6;
+      color: #18181B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
       line-height: 1.6;
-      background: url('experience-bg.jpg') no-repeat center center fixed; /* your experience background */
-      background-size: cover;
-      color: #222;
     }
 
-    /* Back */
-    .back {
-      display: inline-block;
-      margin: 20px;
-      text-decoration: none;
-      color: #222;
-      font-weight: bold;
-      font-size: 1.1rem;
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: background 0.3s;
-    }
-    .back:hover { background: #f2f2f2; }
-
-    /* Card wrapper */
-    main {
-      max-width: 850px;
-      margin: 40px auto;
-      padding: 24px;
-      background: rgba(255,255,255,0.93);
-      border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    .experience-page *,
+    .experience-page *::before,
+    .experience-page *::after {
+      box-sizing: border-box;
     }
 
-    /* Page title */
-    h1 {
-      text-align: center;
-      margin: 0 0 30px 0;
+    .experience-shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .experience-header {
       display: flex;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+      border-bottom: 1px solid #DCD9D0;
+    }
+
+    .experience-brand {
+      color: #18181B;
+      font-size: 15px;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .experience-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      gap: 8px 24px;
+    }
+
+    .experience-nav a {
+      color: #52525B;
+      font-size: 15px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .experience-nav a:hover,
+    .experience-nav a:focus-visible,
+    .experience-nav .experience-nav-active {
+      color: #0F766E;
+    }
+
+    .experience-nav .experience-nav-active {
+      font-weight: 650;
+    }
+
+    .experience-main {
+      width: min(820px, 100%);
+      margin: 64px auto 88px;
+    }
+
+    .experience-main h1 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 32px;
+      font-size: clamp(2.1rem, 5vw, 2.8rem);
+      font-weight: 650;
+      letter-spacing: -0.045em;
+      line-height: 1.15;
+    }
+
+    .experience-icon-box {
+      display: inline-grid;
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      padding: 4px;
+      border: 1px solid #DCD9D0;
+      border-radius: 8px;
+      background: #F5F3ED;
+    }
+
+    .experience-icon-box img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: grayscale(1) brightness(0.5) opacity(0.8);
+    }
+
+    .experience-timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      margin: 0;
+      padding: 0 0 0 28px;
+      list-style: none;
+    }
+
+    .experience-timeline::before {
+      position: absolute;
+      top: 8px;
+      bottom: 12px;
+      left: 3px;
+      width: 1px;
+      background: #DCD9D0;
+      content: "";
+    }
+
+    .experience-timeline-item {
+      position: relative;
+    }
+
+    .experience-timeline-item::before {
+      position: absolute;
+      top: 24px;
+      left: -28px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #A1A1AA;
+      box-shadow: 0 0 0 4px #FAF9F6;
+      content: "";
+    }
+
+    .experience-timeline-item.experience-present::before {
+      background: #0F766E;
+    }
+
+    .experience-card {
+      padding: 24px;
+      border: 1px solid #DCD9D0;
+      border-radius: 12px;
+      background: #FFFFFF;
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .experience-card:hover,
+    .experience-card:focus-within {
+      transform: translateY(-2px);
+      border-color: #0F766E;
+      background: #F5F3ED;
+      box-shadow: 0 6px 16px rgba(24, 24, 27, 0.06);
+    }
+
+    .experience-card:active {
+      transform: translateY(0);
+    }
+
+    .experience-card-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 18px;
+    }
+
+    .experience-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .experience-title-group {
+      min-width: 0;
+    }
+
+    .experience-title-group h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
+    }
+
+    .experience-company-meta {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-    }
-    h1 img { width: 30px; height: 30px; }
-
-    /* Each experience block */
-    .exp-block {
-      margin-bottom: 34px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid #ddd;
+      margin-top: 8px;
+      color: #52525B;
+      font-size: 14px;
     }
 
-    /* Role row */
-    .exp-header {
+    .experience-employment {
+      color: #52525B;
+    }
+
+    .experience-date {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      max-width: 250px;
+      color: #52525B;
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .experience-location {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
-    }
-    .exp-header img { width: 22px; height: 22px; }
-    .role {
-      font-weight: 800;
-      font-size: 1.2rem;
-      color: #1a4b7a; /* emphasis */
+      margin: 14px 0 0;
+      color: #52525B;
+      font-size: 14px;
     }
 
-    /* Meta row */
-    .exp-meta {
+    .experience-bullets {
+      margin: 16px 0 0;
+      padding-left: 20px;
+    }
+
+    .experience-bullets li + li {
+      margin-top: 6px;
+    }
+
+    .experience-break {
+      padding: 14px 0;
+      border-top: 1px solid #DCD9D0;
+      border-bottom: 1px solid #DCD9D0;
+      color: #52525B;
+    }
+
+    .experience-break-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-left: 28px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-    .meta-left, .meta-right { display: flex; gap: 16px; align-items: center; }
-    .meta-left { flex: 1 1 auto; }
-    .meta-right { flex: 0 0 auto; }
-
-    .meta-line {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #444;
-      font-size: 0.96rem;
-      white-space: nowrap;
-    }
-    .meta-line img { width: 18px; height: 18px; }
-
-    /* Bullet list with star */
-    ul {
-      list-style: none;
-      padding-left: 40px;
-      margin: 10px 0;
-    }
-    ul li {
-      margin-bottom: 6px;
-      position: relative;
-    }
-    ul li::before {
-      content: "⭐";
-      position: absolute;
-      left: -24px;
-      color: goldenrod;
+      gap: 16px;
     }
 
-    /* Mobile */
-    @media (max-width: 700px) {
-      main { margin: 20px 12px; padding: 16px; }
-      .exp-meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
+    .experience-break-title {
+      color: #18181B;
+      font-weight: 600;
+    }
+
+    .experience-break-meta {
+      text-align: right;
+    }
+
+    @media (max-width: 760px) {
+      .experience-shell {
+        width: calc(100% - 40px);
       }
-      .meta-right { gap: 10px; flex-wrap: wrap; }
-      .meta-line { white-space: normal; }
+
+      .experience-header {
+        min-height: 68px;
+        gap: 12px;
+      }
+
+      .experience-nav {
+        gap: 8px 12px;
+      }
+
+      .experience-nav a {
+        font-size: 14px;
+      }
+
+      .experience-main {
+        margin: 56px auto 72px;
+      }
+
+      .experience-card-header {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .experience-date {
+        justify-content: flex-start;
+        max-width: none;
+        text-align: left;
+      }
+
+      .experience-break-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .experience-break-meta {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .experience-shell {
+        width: calc(100% - 32px);
+      }
+
+      .experience-header {
+        min-height: 62px;
+        gap: 8px;
+      }
+
+      .experience-brand {
+        font-size: 12px;
+      }
+
+      .experience-nav {
+        gap: 6px 8px;
+      }
+
+      .experience-nav a {
+        font-size: 12px;
+      }
+
+      .experience-main {
+        margin-top: 44px;
+      }
+
+      .experience-timeline {
+        gap: 14px;
+        padding-left: 0;
+      }
+
+      .experience-timeline::before,
+      .experience-timeline-item::before {
+        display: none;
+      }
+
+      .experience-card {
+        padding: 18px;
+      }
+
+      .experience-title-group h2 {
+        font-size: 18px;
+      }
+
+      .experience-icon-box {
+        flex-basis: 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .experience-card {
+        transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .experience-card:hover,
+      .experience-card:focus-within,
+      .experience-card:active {
+        transform: none;
+      }
     }
   </style>
 </head>
-<body>
-  <a href="index.html" class="back"> Back</a>
+<body class="experience-page">
+  <div class="experience-shell">
+    <header class="experience-header">
+      <a class="experience-brand" href="index.html">Bhuvana Palaniappan</a>
+      <nav class="experience-nav" aria-label="Main navigation">
+        <a href="projects.html">Projects</a>
+        <a class="experience-nav-active" href="experience.html" aria-current="page">Experience</a>
+        <a href="profile.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
 
-  <main>
-    <h1><img src="experience-icon.png" alt="Experience"> Experience</h1>
+    <main class="experience-main">
+      <h1><span class="experience-icon-box"><img src="experience-icon.png" alt="Experience" /></span>Experience</h1>
 
-    <!-- ===== Velocity Data Lab ===== -->
-    <section class="exp-block">
-      <div class="exp-header">
-        <img src="role-icon.png" alt="Role">
-        <div class="role">Back-End Intern – TrainME Fitness App</div>
-      </div>
-      <div class="exp-meta">
-        <div class="meta-left">
-          <span class="meta-line"><img src="office-icon.png" alt="Company"> Velocity Data Lab</span>
-        </div>
-        <div class="meta-right">
-          <span class="meta-line"><img src="map-icon.png" alt="Location"> Göteborg, Sweden</span>
-          <span class="meta-line"><img src="calendar-icon.png" alt="Date"> Feb 2024 – May 2024</span>
-        </div>
-      </div>
-      <ul>
-        <li>Supported backend development for a fitness application by generating user test data in AWS console</li>
-        <li>Collaborated with front-end team to implement UI features when backend workload was low</li>
-        <li>Contributed to API testing and integration, ensuring smooth data flow between modules</li>
-        <li>Improved teamwork skills by adapting to shifting project needs and roles</li>
-        <li>Gained hands-on experience in cloud services (AWS) and collaborative agile development</li>
-      </ul>
-    </section>
+      <ol class="experience-timeline">
+        <li class="experience-timeline-item experience-present">
+          <article class="experience-card">
+            <header class="experience-card-header">
+              <div class="experience-heading">
+                <span class="experience-icon-box"><img src="role-icon.png" alt="Role" /></span>
+                <div class="experience-title-group">
+                  <h2>Legal Engineering Intern</h2>
+                  <div class="experience-company-meta">
+                    <span class="experience-icon-box"><img src="office-icon.png" alt="Company" /></span>
+                    <span>UNSQUARE LAW</span>
+                    <span class="experience-employment">· Internship</span>
+                  </div>
+                </div>
+              </div>
+              <div class="experience-date">
+                <span class="experience-icon-box"><img src="calendar-icon.png" alt="Date" /></span>
+                <span>Oct 2026 – Present</span>
+              </div>
+            </header>
+            <p class="experience-location">
+              <span class="experience-icon-box"><img src="map-icon.png" alt="Location" /></span>
+              <span>Gothenburg (Hybrid)</span>
+            </p>
+            <ul class="experience-bullets">
+              <li>Built a bilingual (SV/EN) public procurement inbox (Next.js, TypeScript, Supabase) with GitHub Actions fetching EU TED notices and Microsoft Entra ID SSO.</li>
+              <li>Replaced a paid Squarespace widget on unsquarelaw.com with plain HTML/CSS.</li>
+            </ul>
+          </article>
+        </li>
 
-    <!-- ===== Swedcon18 AB ===== -->
-    <section class="exp-block">
-      <div class="exp-header">
-        <img src="role-icon.png" alt="Role">
-        <div class="role">Front-End Intern – Carelyo Medical Consultation App</div>
-      </div>
-      <div class="exp-meta">
-        <div class="meta-left">
-          <span class="meta-line"><img src="office-icon.png" alt="Company"> Swedcon18 AB</span>
-        </div>
-        <div class="meta-right">
-          <span class="meta-line"><img src="map-icon.png" alt="Location"> Växjö, Sweden</span>
-          <span class="meta-line"><img src="calendar-icon.png" alt="Date"> Nov 2023 – Feb 2024</span>
-        </div>
-      </div>
-      <ul>
-        <li>Designed and implemented multiple UI screens for a medical consultation app using Next.js</li>
-        <li>Worked on CRUD operations with Swagger to manage patient data and records</li>
-        <li>Participated in structuring project architecture, improving scalability and readability</li>
-        <li>Collaborated in Agile sprints, contributing during planning and stand-ups</li>
-        <li>Strengthened practical skills in front-end development, API integration, and UI/UX design</li>
-      </ul>
-    </section>
+        <li class="experience-timeline-item experience-present">
+          <article class="experience-card">
+            <header class="experience-card-header">
+              <div class="experience-heading">
+                <span class="experience-icon-box"><img src="role-icon.png" alt="Role" /></span>
+                <div class="experience-title-group">
+                  <h2>UI/UX Designer &amp; Mobile App Lead</h2>
+                  <div class="experience-company-meta">
+                    <span class="experience-icon-box"><img src="office-icon.png" alt="Company" /></span>
+                    <span>MammoMera</span>
+                    <span class="experience-employment">· Part-time</span>
+                  </div>
+                </div>
+              </div>
+              <div class="experience-date">
+                <span class="experience-icon-box"><img src="calendar-icon.png" alt="Date" /></span>
+                <span>Dec 2025 – Present</span>
+              </div>
+            </header>
+            <p class="experience-location">
+              <span class="experience-icon-box"><img src="map-icon.png" alt="Location" /></span>
+              <span>Gothenburg (Hybrid)</span>
+            </p>
+            <ul class="experience-bullets">
+              <li>Shaped core features from direct conversations with women instead of guessing.</li>
+              <li>Leads mobile and web implementation alongside design in a small early-stage team.</li>
+            </ul>
+          </article>
+        </li>
 
-    <!-- ===== HI-TECH COMPANY Software Solution ===== -->
-    <section class="exp-block">
-      <div class="exp-header">
-        <img src="role-icon.png" alt="Role">
-        <div class="role">Full-Stack Developer</div>
-      </div>
-      <div class="exp-meta">
-        <div class="meta-left">
-          <span class="meta-line"><img src="office-icon.png" alt="Company"> HI-TECH COMPANY Software Solution</span>
-        </div>
-        <div class="meta-right">
-          <span class="meta-line"><img src="map-icon.png" alt="Location"> Tamil Nadu, India</span>
-          <span class="meta-line"><img src="calendar-icon.png" alt="Date"> Jun 2012 – Dec 2013</span>
-        </div>
-      </div>
-      <ul>
-        <li>Developed Java services to manage event bookings and cancellations reliably at scale</li>
-        <li>Enhanced user interaction by implementing dynamic features using JavaScript</li>
-        <li>Optimized MySQL database queries, reducing data retrieval and report generation time</li>
-        <li>Ensured data consistency by applying transaction management in backend services</li>
-        <li>Strengthened expertise in Java, JavaScript, and SQL, laying the foundation for later full-stack projects</li>
-      </ul>
-    </section>
-  </main>
+        <li class="experience-timeline-item experience-past">
+          <article class="experience-card">
+            <header class="experience-card-header">
+              <div class="experience-heading">
+                <span class="experience-icon-box"><img src="role-icon.png" alt="Role" /></span>
+                <div class="experience-title-group">
+                  <h2>Mobile Application Developer</h2>
+                  <div class="experience-company-meta">
+                    <span class="experience-icon-box"><img src="office-icon.png" alt="Company" /></span>
+                    <span>VSA Innovation</span>
+                    <span class="experience-employment">· Internship</span>
+                  </div>
+                </div>
+              </div>
+              <div class="experience-date">
+                <span class="experience-icon-box"><img src="calendar-icon.png" alt="Date" /></span>
+                <span>Nov 2025 – Aug 2026</span>
+              </div>
+            </header>
+            <p class="experience-location">
+              <span class="experience-icon-box"><img src="map-icon.png" alt="Location" /></span>
+              <span>Gothenburg (Hybrid)</span>
+            </p>
+            <ul class="experience-bullets">
+              <li>Built Android features for SmartUrine (Kotlin, MVVM) with Retrofit calls to a connected device.</li>
+              <li>Added role-based profiles, Light/Dark themes, and multi-language support.</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="experience-timeline-item experience-past">
+          <article class="experience-card">
+            <header class="experience-card-header">
+              <div class="experience-heading">
+                <span class="experience-icon-box"><img src="role-icon.png" alt="Role" /></span>
+                <div class="experience-title-group">
+                  <h2>Back End Developer</h2>
+                  <div class="experience-company-meta">
+                    <span class="experience-icon-box"><img src="office-icon.png" alt="Company" /></span>
+                    <span>Velocity Data Labs</span>
+                    <span class="experience-employment">· Internship</span>
+                  </div>
+                </div>
+              </div>
+              <div class="experience-date">
+                <span class="experience-icon-box"><img src="calendar-icon.png" alt="Date" /></span>
+                <span>Feb 2024 – May 2024</span>
+              </div>
+            </header>
+            <p class="experience-location">
+              <span class="experience-icon-box"><img src="map-icon.png" alt="Location" /></span>
+              <span>Västra Götaland (Hybrid)</span>
+            </p>
+            <ul class="experience-bullets">
+              <li>Generated user test data in AWS for a fitness app and helped test API integration across modules.</li>
+              <li>Picked up front-end UI tasks when backend work was light.</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="experience-timeline-item experience-past">
+          <article class="experience-card">
+            <header class="experience-card-header">
+              <div class="experience-heading">
+                <span class="experience-icon-box"><img src="role-icon.png" alt="Role" /></span>
+                <div class="experience-title-group">
+                  <h2>Front-End Developer</h2>
+                  <div class="experience-company-meta">
+                    <span class="experience-icon-box"><img src="office-icon.png" alt="Company" /></span>
+                    <span>Swedcon18 AB</span>
+                    <span class="experience-employment">· Internship</span>
+                  </div>
+                </div>
+              </div>
+              <div class="experience-date">
+                <span class="experience-icon-box"><img src="calendar-icon.png" alt="Date" /></span>
+                <span>Nov 2023 – Feb 2024</span>
+              </div>
+            </header>
+            <p class="experience-location">
+              <span class="experience-icon-box"><img src="map-icon.png" alt="Location" /></span>
+              <span>Växjö (Remote)</span>
+            </p>
+            <ul class="experience-bullets">
+              <li>Built reusable Next.js and TypeScript screens for a medical consultation app.</li>
+              <li>Wired Swagger-documented REST CRUD endpoints for patient records.</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="experience-timeline-item experience-break">
+          <div class="experience-break-row">
+            <span class="experience-break-title">Full-time parenting</span>
+            <span class="experience-break-meta">Career break · Jan 2014 – Dec 2020 · Bengaluru</span>
+          </div>
+        </li>
+
+        <li class="experience-timeline-item experience-past">
+          <article class="experience-card">
+            <header class="experience-card-header">
+              <div class="experience-heading">
+                <span class="experience-icon-box"><img src="role-icon.png" alt="Role" /></span>
+                <div class="experience-title-group">
+                  <h2>Full-stack Developer</h2>
+                  <div class="experience-company-meta">
+                    <span class="experience-icon-box"><img src="office-icon.png" alt="Company" /></span>
+                    <span>Hi-Tech Company Software Solutions</span>
+                    <span class="experience-employment">· Full-time</span>
+                  </div>
+                </div>
+              </div>
+              <div class="experience-date">
+                <span class="experience-icon-box"><img src="calendar-icon.png" alt="Date" /></span>
+                <span>Jun 2012 – Dec 2013</span>
+              </div>
+            </header>
+            <p class="experience-location">
+              <span class="experience-icon-box"><img src="map-icon.png" alt="Location" /></span>
+              <span>Chennai (On-site)</span>
+            </p>
+            <ul class="experience-bullets">
+              <li>Built Java transaction services and tuned MySQL queries for an event booking system.</li>
+              <li>Added dynamic JavaScript reporting and tested early React views.</li>
+            </ul>
+          </article>
+        </li>
+      </ol>
+    </main>
+  </div>
 </body>
 </html>
