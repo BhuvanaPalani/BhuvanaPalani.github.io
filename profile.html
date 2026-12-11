@@ -133,6 +133,7 @@
     }
 
     .about-tools {
+      width: 100%;
       margin-top: 48px;
     }
 
@@ -187,6 +188,10 @@
       transition: border-color 150ms ease;
     }
 
+    .about-panel[hidden] {
+      display: none;
+    }
+
     .about-panel:hover {
       border-color: #0F766E;
     }
@@ -196,8 +201,19 @@
       color: #52525B;
     }
 
-    .about-panel p + p {
+    .about-panel .about-panel-lead {
+      color: #18181B;
+      font-size: 17px;
+    }
+
+    .about-panel .about-panel-detail {
       margin-top: 8px;
+    }
+
+    .about-panel .about-panel-tools {
+      margin-top: 16px;
+      color: #52525B;
+      font-size: 14px;
     }
 
     @media (max-width: 760px) {
@@ -277,9 +293,9 @@
     </header>
 
     <main class="about-main">
+      <h1>About</h1>
       <div class="about-overview">
         <section>
-          <h1>About</h1>
           <div class="about-copy">
             <p>I work across Android and web development in Gothenburg. I started with Java and Kotlin, then moved into TypeScript and Next.js while building internal tools.</p>
             <p>Studying and interning across front-end, back-end, and mobile meant switching stacks often. It felt slow at the time, but it makes it easier to follow a feature from the screen to the database.</p>
@@ -314,65 +330,44 @@
       <section class="about-tools" aria-labelledby="about-tools-title">
         <h2 id="about-tools-title">What I reach for</h2>
         <div class="about-tabs" role="tablist" aria-label="Development focus">
-          <button class="about-tab" id="about-tab-mobile" type="button" role="tab" aria-selected="true" aria-controls="about-tools-panel" tabindex="0" data-tab="mobile">Mobile</button>
-          <button class="about-tab" id="about-tab-web" type="button" role="tab" aria-selected="false" aria-controls="about-tools-panel" tabindex="-1" data-tab="web">Web</button>
-          <button class="about-tab" id="about-tab-workflows" type="button" role="tab" aria-selected="false" aria-controls="about-tools-panel" tabindex="-1" data-tab="workflows">Workflows</button>
+          <button class="about-tab" id="about-tab-mobile" type="button" role="tab" aria-selected="true" aria-controls="about-panel-mobile">Mobile</button>
+          <button class="about-tab" id="about-tab-web" type="button" role="tab" aria-selected="false" aria-controls="about-panel-web">Web</button>
+          <button class="about-tab" id="about-tab-workflows" type="button" role="tab" aria-selected="false" aria-controls="about-panel-workflows">Workflows</button>
         </div>
-        <div class="about-panel" id="about-tools-panel" role="tabpanel" aria-labelledby="about-tab-mobile" tabindex="0">
-          <p data-panel-line>Kotlin · MVVM</p>
-          <p data-panel-line>Room &amp; Retrofit</p>
-          <p data-panel-line>Offline states and test datasets before hardware arrives.</p>
+        <div class="about-panel" id="about-panel-mobile" role="tabpanel" aria-labelledby="about-tab-mobile">
+          <p class="about-panel-lead">Android apps that still behave when the network drops.</p>
+          <p class="about-panel-detail">I test screens against realistic sample data so work moves forward before hardware is ready.</p>
+          <p class="about-panel-tools">Kotlin · MVVM · Room · Retrofit</p>
+        </div>
+        <div class="about-panel" id="about-panel-web" role="tabpanel" aria-labelledby="about-tab-web" hidden>
+          <p class="about-panel-lead">Browser tools for small teams, with company sign-in and Swedish/English views.</p>
+          <p class="about-panel-detail">Built for people replacing scattered tabs and spreadsheets, not for show.</p>
+          <p class="about-panel-tools">TypeScript · Next.js · Supabase · Microsoft Entra ID</p>
+        </div>
+        <div class="about-panel" id="about-panel-workflows" role="tabpanel" aria-labelledby="about-tab-workflows" hidden>
+          <p class="about-panel-lead">Scheduled checks and web apps that save updates straight into one place.</p>
+          <p class="about-panel-detail">Plain rules filter out repeats before anything lands in Supabase or SharePoint—no paying for AI where simple logic works.</p>
+          <p class="about-panel-tools">Web apps · Supabase · Power Automate · SharePoint · EUR-Lex · Riksdagen</p>
         </div>
       </section>
     </main>
   </div>
 
   <script>
-    const aboutTabs = [...document.querySelectorAll(".about-tab")];
-    const aboutPanel = document.querySelector("#about-tools-panel");
-    const aboutPanelLines = [...aboutPanel.querySelectorAll("[data-panel-line]")];
-    const aboutTabContent = {
-      mobile: ["Kotlin · MVVM", "Room & Retrofit", "Offline states and test datasets before hardware arrives."],
-      web: ["TypeScript · Next.js", "Supabase · Microsoft Entra ID", "Internal tools and bilingual views."],
-      workflows: ["Power Automate · SharePoint", "EUR-Lex / Riksdagen checks", "Plain rules before paid AI."]
-    };
+    const aboutTabs = document.querySelectorAll(".about-tab");
+    const aboutPanels = document.querySelectorAll(".about-panel");
 
-    function selectAboutTab(tab, moveFocus) {
-      const tabName = tab.dataset.tab;
-      const isSelected = tab.getAttribute("aria-selected") === "true";
+    aboutTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const selectedPanel = tab.getAttribute("aria-controls");
 
-      if (isSelected) {
-        if (moveFocus) tab.focus();
-        return;
-      }
+        aboutTabs.forEach((item) => {
+          item.setAttribute("aria-selected", String(item === tab));
+        });
 
-      aboutTabs.forEach((item) => {
-        const selected = item === tab;
-        item.setAttribute("aria-selected", String(selected));
-        item.tabIndex = selected ? 0 : -1;
-      });
-
-      aboutPanel.setAttribute("aria-labelledby", tab.id);
-      aboutTabContent[tabName].forEach((line, index) => {
-        aboutPanelLines[index].textContent = line;
-      });
-
-      if (moveFocus) tab.focus();
-    }
-
-    aboutTabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => selectAboutTab(tab, false));
-      tab.addEventListener("keydown", (event) => {
-        let nextIndex;
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % aboutTabs.length;
-        if (event.key === "ArrowLeft") nextIndex = (index - 1 + aboutTabs.length) % aboutTabs.length;
-        if (event.key === "Home") nextIndex = 0;
-        if (event.key === "End") nextIndex = aboutTabs.length - 1;
-
-        if (nextIndex !== undefined) {
-          event.preventDefault();
-          selectAboutTab(aboutTabs[nextIndex], true);
-        }
+        aboutPanels.forEach((panel) => {
+          panel.hidden = panel.id !== selectedPanel;
+        });
       });
     });
   </script>
