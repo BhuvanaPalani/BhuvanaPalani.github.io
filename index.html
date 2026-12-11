@@ -169,26 +169,56 @@
     .home-projects {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid var(--home-border);
-      border-left: 1px solid var(--home-border);
+      gap: 24px;
     }
 
     .home-project {
-      min-height: 188px;
-      padding: 24px;
-      border-right: 1px solid var(--home-border);
-      border-bottom: 1px solid var(--home-border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 28px;
+      border: 1px solid #DCD9D0;
+      border-radius: 12px;
+      background: #FFFFFF;
+      transition: border-color 160ms ease;
+    }
+
+    .home-project:hover,
+    .home-project:focus-within {
+      border-color: var(--home-accent);
+    }
+
+    .home-project:first-child::before {
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      left: -1px;
+      height: 3px;
+      border-radius: 12px 12px 0 0;
+      background: var(--home-accent);
+      content: "";
+    }
+
+    .home-project-eyebrow {
+      margin: 0 0 8px;
+      color: var(--home-accent);
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      line-height: 1.4;
+      text-transform: uppercase;
     }
 
     .home-project h3 {
-      margin: 0 0 10px;
-      font-size: 1.15rem;
-      font-weight: 620;
-      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       line-height: 1.35;
     }
 
-    .home-project p {
+    .home-project-summary {
       max-width: 65ch;
       margin: 0;
       color: var(--home-secondary);
@@ -196,10 +226,39 @@
       line-height: 1.7;
     }
 
-    .home-project .home-tech {
-      margin-top: 12px;
-      color: var(--home-text);
+    .home-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .home-tags li {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #F2F0EA;
+      color: #27272A;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .home-project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      margin-top: auto;
+      color: var(--home-accent);
       font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .home-project-link:hover,
+    .home-project-link:focus-visible {
+      text-decoration: underline;
     }
 
     @media (max-width: 760px) {
@@ -229,6 +288,10 @@
       .home-portrait {
         width: min(100%, 360px);
       }
+
+      .home-projects {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     @media (max-width: 520px) {
@@ -257,13 +320,8 @@
         padding-top: 44px;
       }
 
-      .home-projects {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
       .home-project {
         min-height: 0;
-        padding: 20px;
       }
     }
   </style>
@@ -299,24 +357,50 @@
         <h2 id="home-work-title">Selected work</h2>
         <div class="home-projects">
           <article class="home-project">
+            <p class="home-project-eyebrow">Legal tech</p>
             <h3>Public Procurement &amp; Legal Watch</h3>
-            <p>Bilingual (SV/EN) monitoring app.</p>
-            <p class="home-tech">Next.js · TypeScript · Supabase · Entra ID</p>
+            <p class="home-project-summary">Swedish notices and watch feeds lived in separate tabs. Built one SV/EN inbox with Entra ID sign-in on a zero-cost stack so the team could test it first.</p>
+            <ul class="home-tags" aria-label="Technology stack">
+              <li>Next.js</li>
+              <li>TypeScript</li>
+              <li>Supabase</li>
+              <li>Entra ID</li>
+            </ul>
+            <a class="home-project-link" href="projects.html#legal-watch">Read notes -&gt;</a>
           </article>
           <article class="home-project">
+            <p class="home-project-eyebrow">Compliance</p>
             <h3>Regulatory Intelligence Workflow</h3>
-            <p>Rule-based Swedish/EU updates without paid AI credits.</p>
-            <p class="home-tech">Power Automate · SharePoint</p>
+            <p class="home-project-summary">Credit-based AI filtering burned budget on noise. Replaced it with rule-based CELEX tracking and SharePoint duplicate checks across Swedish and EU sources.</p>
+            <ul class="home-tags" aria-label="Technology stack">
+              <li>Power Automate</li>
+              <li>SharePoint</li>
+              <li>EUR-Lex</li>
+            </ul>
+            <a class="home-project-link" href="projects.html#regulatory-workflow">Read notes -&gt;</a>
           </article>
           <article class="home-project">
+            <p class="home-project-eyebrow">Health tech</p>
             <h3>MammoMera</h3>
-            <p>Preventive women's health UI shaped from user conversations.</p>
-            <p class="home-tech">Responsive web &amp; mobile</p>
+            <p class="home-project-summary">Shaped preventive health flows directly from conversations with women, then built responsive web and mobile screens around clarity instead of clutter.</p>
+            <ul class="home-tags" aria-label="Technology stack">
+              <li>Responsive web</li>
+              <li>Mobile UI</li>
+              <li>User research</li>
+            </ul>
+            <a class="home-project-link" href="projects.html#mammomera">Read notes -&gt;</a>
           </article>
           <article class="home-project">
+            <p class="home-project-eyebrow">Android</p>
             <h3>SmartUrine</h3>
-            <p>Native Android build.</p>
-            <p class="home-tech">Kotlin · MVVM · Room</p>
+            <p class="home-project-summary">Needed reliable app states before hardware was ready. Built Kotlin MVVM flows with Retrofit and Room against structured test datasets.</p>
+            <ul class="home-tags" aria-label="Technology stack">
+              <li>Kotlin</li>
+              <li>MVVM</li>
+              <li>Room</li>
+              <li>Retrofit</li>
+            </ul>
+            <a class="home-project-link" href="projects.html#smarturine">Read notes -&gt;</a>
           </article>
         </div>
       </section>
