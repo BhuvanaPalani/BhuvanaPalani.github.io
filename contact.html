@@ -151,13 +151,19 @@
       color: #18181B;
       cursor: pointer;
       text-decoration: none;
-      transition: border-color 160ms ease, background-color 160ms ease;
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
     }
 
     .contact-card:hover,
     .contact-card:focus-visible {
+      transform: translateY(-2px);
       border-color: #0F766E;
       background: #F5F3ED;
+      box-shadow: 0 6px 16px rgba(24, 24, 27, 0.06);
+    }
+
+    .contact-card:active {
+      transform: translateY(0);
     }
 
     .contact-card:focus-visible {
@@ -192,24 +198,6 @@
       color: #52525B;
       font-size: 15px;
       overflow-wrap: anywhere;
-    }
-
-    .contact-card-arrow {
-      flex: 0 0 auto;
-      margin-left: auto;
-      color: #0F766E;
-      font-size: 16px;
-      transition: transform 160ms ease;
-    }
-
-    .contact-card:hover .contact-card-arrow-diagonal,
-    .contact-card:focus-visible .contact-card-arrow-diagonal {
-      transform: translate(3px, -3px);
-    }
-
-    .contact-card:hover .contact-card-arrow-horizontal,
-    .contact-card:focus-visible .contact-card-arrow-horizontal {
-      transform: translateX(4px);
     }
 
     .contact-meta {
@@ -279,6 +267,12 @@
         padding: 18px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .contact-card {
+        transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+      }
+    }
   </style>
 </head>
 <body class="contact-page">
@@ -312,7 +306,6 @@
             <span class="contact-card-title">Email</span>
             <span class="contact-card-label">bhuvi.pavi@gmail.com</span>
           </span>
-          <span class="contact-card-arrow contact-card-arrow-horizontal" aria-hidden="true">→</span>
         </a>
 
         <a class="contact-card" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
@@ -324,7 +317,6 @@
             <span class="contact-card-title">LinkedIn</span>
             <span class="contact-card-label">linkedin.com</span>
           </span>
-          <span class="contact-card-arrow contact-card-arrow-diagonal" aria-hidden="true">↗</span>
         </a>
 
         <a class="contact-card" href="https://github.com" target="_blank" rel="noopener noreferrer">
@@ -335,7 +327,6 @@
             <span class="contact-card-title">GitHub</span>
             <span class="contact-card-label">github.com</span>
           </span>
-          <span class="contact-card-arrow contact-card-arrow-diagonal" aria-hidden="true">↗</span>
         </a>
 
         <a class="contact-card" href="tel:+46769538816">
@@ -346,7 +337,6 @@
             <span class="contact-card-title">Phone</span>
             <span class="contact-card-label">+46 76 953 88 16</span>
           </span>
-          <span class="contact-card-arrow contact-card-arrow-horizontal" aria-hidden="true">→</span>
         </a>
       </div>
 
