@@ -196,23 +196,40 @@
       border-color: #0F766E;
     }
 
-    .about-panel p {
+    .about-panel-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .about-panel-label {
+      color: #52525B;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .about-panel-copy {
       margin: 0;
       color: #52525B;
     }
 
-    .about-panel .about-panel-lead {
+    .about-panel-row-lead .about-panel-copy {
       color: #18181B;
       font-size: 17px;
     }
 
-    .about-panel .about-panel-detail {
+    .about-panel-row-detail {
       margin-top: 8px;
     }
 
-    .about-panel .about-panel-tools {
+    .about-panel-row-tools {
       margin-top: 16px;
-      color: #52525B;
+    }
+
+    .about-panel-row-tools .about-panel-copy {
       font-size: 14px;
     }
 
@@ -335,19 +352,46 @@
           <button class="about-tab" id="about-tab-workflows" type="button" role="tab" aria-selected="false" aria-controls="about-panel-workflows">Workflows</button>
         </div>
         <div class="about-panel" id="about-panel-mobile" role="tabpanel" aria-labelledby="about-tab-mobile">
-          <p class="about-panel-lead">Android apps that still behave when the network drops.</p>
-          <p class="about-panel-detail">I test screens against realistic sample data so work moves forward before hardware is ready.</p>
-          <p class="about-panel-tools">Kotlin · MVVM · Room · Retrofit</p>
+          <div class="about-panel-row about-panel-row-lead">
+            <span class="about-panel-label">Lead</span>
+            <p class="about-panel-copy">Android apps that still behave when the network drops.</p>
+          </div>
+          <div class="about-panel-row about-panel-row-detail">
+            <span class="about-panel-label">Detail</span>
+            <p class="about-panel-copy">I test screens against realistic sample data so work moves forward before hardware is ready.</p>
+          </div>
+          <div class="about-panel-row about-panel-row-tools">
+            <span class="about-panel-label">Tools</span>
+            <p class="about-panel-copy">Kotlin · MVVM · Room · Retrofit</p>
+          </div>
         </div>
         <div class="about-panel" id="about-panel-web" role="tabpanel" aria-labelledby="about-tab-web" hidden>
-          <p class="about-panel-lead">Browser tools for small teams, with company sign-in and Swedish/English views.</p>
-          <p class="about-panel-detail">Built for people replacing scattered tabs and spreadsheets, not for show.</p>
-          <p class="about-panel-tools">TypeScript · Next.js · Supabase · Microsoft Entra ID</p>
+          <div class="about-panel-row about-panel-row-lead">
+            <span class="about-panel-label">Lead</span>
+            <p class="about-panel-copy">Browser tools for small teams, with company sign-in and Swedish/English views.</p>
+          </div>
+          <div class="about-panel-row about-panel-row-detail">
+            <span class="about-panel-label">Detail</span>
+            <p class="about-panel-copy">Built for people replacing scattered tabs and spreadsheets, not for show.</p>
+          </div>
+          <div class="about-panel-row about-panel-row-tools">
+            <span class="about-panel-label">Tools</span>
+            <p class="about-panel-copy">TypeScript · Next.js · Supabase · Microsoft Entra ID</p>
+          </div>
         </div>
         <div class="about-panel" id="about-panel-workflows" role="tabpanel" aria-labelledby="about-tab-workflows" hidden>
-          <p class="about-panel-lead">Scheduled checks and web apps that save updates straight into one place.</p>
-          <p class="about-panel-detail">Plain rules filter out repeats before anything lands in Supabase or SharePoint—no paying for AI where simple logic works.</p>
-          <p class="about-panel-tools">Web apps · Supabase · Power Automate · SharePoint · EUR-Lex · Riksdagen</p>
+          <div class="about-panel-row about-panel-row-lead">
+            <span class="about-panel-label">Lead</span>
+            <p class="about-panel-copy">Scheduled checks and web apps that save updates straight into one place.</p>
+          </div>
+          <div class="about-panel-row about-panel-row-detail">
+            <span class="about-panel-label">Detail</span>
+            <p class="about-panel-copy">Plain rules filter out repeats before anything lands in Supabase or SharePoint—no paying for AI where simple logic works.</p>
+          </div>
+          <div class="about-panel-row about-panel-row-tools">
+            <span class="about-panel-label">Tools</span>
+            <p class="about-panel-copy">Web apps · Supabase · Power Automate · SharePoint · EUR-Lex · Riksdagen</p>
+          </div>
         </div>
       </section>
     </main>
