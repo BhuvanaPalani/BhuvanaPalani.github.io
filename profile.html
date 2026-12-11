@@ -3,91 +3,378 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Profile | Bhuvaneshwari Portfolio</title>
+  <title>About | Bhuvana Palaniappan</title>
   <style>
-    body {
-      font-family: system-ui, Arial, sans-serif;
+    .about-page {
       margin: 0;
+      background: #FAF9F6;
+      color: #18181B;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
       line-height: 1.6;
-      background: url('profile-bg.jpg') no-repeat center center fixed;
-      background-size: cover;
-      color: #222;
     }
 
-    .back {
-      display: inline-block;
-      margin: 20px;
-      text-decoration: none;
-      color: #222;
-      font-weight: bold;
-      font-size: 1.1rem;
-      padding: 6px 12px;
-      border-radius: 6px;
-      transition: background 0.3s, color 0.3s;
-    }
-    .back:hover {
-      background: #e0e0e0;
-      color: #000;
+    .about-page *,
+    .about-page *::before,
+    .about-page *::after {
+      box-sizing: border-box;
     }
 
-    main {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 20px;
-      background: rgba(255,255,255,0.7); /* make text readable */
-      border-radius: 12px;
+    .about-shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
     }
 
-    h1, h2 {
-      margin-top: 0;
+    .about-header {
       display: flex;
       align-items: center;
-    }
-    h1 img, h2 img {
-      width: 28px;
-      height: 28px;
-      margin-right: 8px;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 76px;
+      border-bottom: 1px solid #DCD9D0;
     }
 
-    p, ul {
-      font-size: 1.1rem;
+    .about-brand {
+      color: #18181B;
+      font-size: 15px;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
     }
-    ul {
-      list-style: none;
-      padding-left: 0;
+
+    .about-nav {
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      gap: 8px 24px;
     }
-    ul li {
-      margin: 6px 0;
+
+    .about-nav a {
+      color: #52525B;
+      font-size: 15px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .about-nav a:hover,
+    .about-nav a:focus-visible,
+    .about-nav .about-nav-active {
+      color: #0F766E;
+    }
+
+    .about-nav .about-nav-active {
+      font-weight: 650;
+    }
+
+    .about-main {
+      width: min(760px, 100%);
+      margin: 72px auto 88px;
+    }
+
+    .about-main h1 {
+      margin: 0 0 24px;
+      font-size: clamp(2.25rem, 5vw, 3rem);
+      font-weight: 650;
+      letter-spacing: -0.045em;
+      line-height: 1.15;
+    }
+
+    .about-copy {
+      max-width: 65ch;
+    }
+
+    .about-copy p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .about-copy p + p {
+      margin-top: 18px;
+    }
+
+    .about-overview {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 32px;
+    }
+
+    .about-facts {
+      padding: 24px;
+      border: 1px solid #DCD9D0;
+      border-radius: 12px;
+      background: #FFFFFF;
+    }
+
+    .about-fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid #DCD9D0;
+    }
+
+    .about-fact:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .about-fact:last-child {
+      padding-bottom: 0;
+    }
+
+    .about-fact-label {
+      color: #52525B;
+    }
+
+    .about-fact-value {
+      text-align: right;
+    }
+
+    .about-tools {
+      margin-top: 48px;
+    }
+
+    .about-tools h2 {
+      margin: 0 0 16px;
+      font-size: 1.5rem;
+      font-weight: 620;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+
+    .about-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .about-tab {
+      min-height: 42px;
+      padding: 8px 14px;
+      border: 1px solid #DCD9D0;
+      border-radius: 6px;
+      background: #FFFFFF;
+      color: #18181B;
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .about-tab:hover,
+    .about-tab:focus-visible {
+      border-color: #0F766E;
+    }
+
+    .about-tab[aria-selected="true"] {
+      border-color: #0F766E;
+      background: #F5F3ED;
+    }
+
+    .about-tab:focus-visible {
+      outline: 2px solid #0F766E;
+      outline-offset: 2px;
+    }
+
+    .about-panel {
+      margin-top: 12px;
+      padding: 24px;
+      border: 1px solid #DCD9D0;
+      border-radius: 12px;
+      background: #FFFFFF;
+      transition: border-color 150ms ease;
+    }
+
+    .about-panel:hover {
+      border-color: #0F766E;
+    }
+
+    .about-panel p {
+      margin: 0;
+      color: #52525B;
+    }
+
+    .about-panel p + p {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 760px) {
+      .about-shell {
+        width: calc(100% - 40px);
+      }
+
+      .about-header {
+        min-height: 68px;
+        gap: 12px;
+      }
+
+      .about-nav {
+        gap: 8px 12px;
+      }
+
+      .about-nav a {
+        font-size: 14px;
+      }
+
+      .about-main {
+        margin: 56px auto 72px;
+      }
+
+      .about-overview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+
+      .about-tools {
+        margin-top: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-shell {
+        width: calc(100% - 32px);
+      }
+
+      .about-header {
+        min-height: 62px;
+        gap: 8px;
+      }
+
+      .about-brand {
+        font-size: 12px;
+      }
+
+      .about-nav {
+        gap: 6px 8px;
+      }
+
+      .about-nav a {
+        font-size: 12px;
+      }
+
+      .about-main {
+        margin-top: 44px;
+      }
+
+      .about-copy p {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
-<body>
-  <a href="index.html" class="back">Back</a>
+<body class="about-page">
+  <div class="about-shell">
+    <header class="about-header">
+      <a class="about-brand" href="index.html">Bhuvana Palaniappan</a>
+      <nav class="about-nav" aria-label="Main navigation">
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+        <a class="about-nav-active" href="profile.html" aria-current="page">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
 
-  <main>
-    <h1>
-      <img src="profile-icon.png" alt="Profile Icon">
-      Profile
-    </h1>
-    <p>
-      I am an aspiring Android Developer with a strong foundation in Java and Kotlin,
-      currently learning and expanding my skills at Lerum Vuxenutbildning. My main interest
-      is in building simple and user-friendly Android applications. Along with mobile
-      development, I have also gained experience in JavaScript, TypeScript, and React
-      through my studies and internships in both front-end and back-end development.
-      I enjoy learning new technologies, adapting to challenges, and look forward to
-      contributing and growing as part of a development team.
-    </p>
+    <main class="about-main">
+      <div class="about-overview">
+        <section>
+          <h1>About</h1>
+          <div class="about-copy">
+            <p>I work across Android and web development in Gothenburg. I started with Java and Kotlin, then moved into TypeScript and Next.js while building internal tools.</p>
+            <p>Studying and interning across front-end, back-end, and mobile meant switching stacks often. It felt slow at the time, but it makes it easier to follow a feature from the screen to the database.</p>
+            <p>Most of my recent work has been legal monitoring tools, compliance workflows, health UI, and Kotlin apps.</p>
+          </div>
+        </section>
 
-    <h2>
-      <img src="language-icon.png" alt="Language Icon">
-      Languages
-    </h2>
-    <ul>
-      <li>Tamil – Native</li>
-      <li>English – Fluent</li>
-      <li>Swedish – Intermediate (SAS Level C)</li>
-    </ul>
-  </main>
+        <aside class="about-facts" aria-label="About details">
+          <div class="about-fact">
+            <span class="about-fact-label">Based in</span>
+            <span class="about-fact-value">Gothenburg</span>
+          </div>
+          <div class="about-fact">
+            <span class="about-fact-label">Focus</span>
+            <span class="about-fact-value">Android &amp; web</span>
+          </div>
+          <div class="about-fact">
+            <span class="about-fact-label">Tamil</span>
+            <span class="about-fact-value">Native</span>
+          </div>
+          <div class="about-fact">
+            <span class="about-fact-label">English</span>
+            <span class="about-fact-value">Fluent</span>
+          </div>
+          <div class="about-fact">
+            <span class="about-fact-label">Swedish</span>
+            <span class="about-fact-value">SVA 1 (in progress)</span>
+          </div>
+        </aside>
+      </div>
+
+      <section class="about-tools" aria-labelledby="about-tools-title">
+        <h2 id="about-tools-title">What I reach for</h2>
+        <div class="about-tabs" role="tablist" aria-label="Development focus">
+          <button class="about-tab" id="about-tab-mobile" type="button" role="tab" aria-selected="true" aria-controls="about-tools-panel" tabindex="0" data-tab="mobile">Mobile</button>
+          <button class="about-tab" id="about-tab-web" type="button" role="tab" aria-selected="false" aria-controls="about-tools-panel" tabindex="-1" data-tab="web">Web</button>
+          <button class="about-tab" id="about-tab-workflows" type="button" role="tab" aria-selected="false" aria-controls="about-tools-panel" tabindex="-1" data-tab="workflows">Workflows</button>
+        </div>
+        <div class="about-panel" id="about-tools-panel" role="tabpanel" aria-labelledby="about-tab-mobile" tabindex="0">
+          <p data-panel-line>Kotlin · MVVM</p>
+          <p data-panel-line>Room &amp; Retrofit</p>
+          <p data-panel-line>Offline states and test datasets before hardware arrives.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const aboutTabs = [...document.querySelectorAll(".about-tab")];
+    const aboutPanel = document.querySelector("#about-tools-panel");
+    const aboutPanelLines = [...aboutPanel.querySelectorAll("[data-panel-line]")];
+    const aboutTabContent = {
+      mobile: ["Kotlin · MVVM", "Room & Retrofit", "Offline states and test datasets before hardware arrives."],
+      web: ["TypeScript · Next.js", "Supabase · Microsoft Entra ID", "Internal tools and bilingual views."],
+      workflows: ["Power Automate · SharePoint", "EUR-Lex / Riksdagen checks", "Plain rules before paid AI."]
+    };
+
+    function selectAboutTab(tab, moveFocus) {
+      const tabName = tab.dataset.tab;
+      const isSelected = tab.getAttribute("aria-selected") === "true";
+
+      if (isSelected) {
+        if (moveFocus) tab.focus();
+        return;
+      }
+
+      aboutTabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+
+      aboutPanel.setAttribute("aria-labelledby", tab.id);
+      aboutTabContent[tabName].forEach((line, index) => {
+        aboutPanelLines[index].textContent = line;
+      });
+
+      if (moveFocus) tab.focus();
+    }
+
+    aboutTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectAboutTab(tab, false));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % aboutTabs.length;
+        if (event.key === "ArrowLeft") nextIndex = (index - 1 + aboutTabs.length) % aboutTabs.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = aboutTabs.length - 1;
+
+        if (nextIndex !== undefined) {
+          event.preventDefault();
+          selectAboutTab(aboutTabs[nextIndex], true);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
